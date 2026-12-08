@@ -1,0 +1,31 @@
+<?php
+require __DIR__ . '/config.php';
+$open = setting($pdo, 'registration_open', '1') === '1';
+$wa = setting($pdo, 'whatsapp', '6281234567890');
+$announcement = setting($pdo, 'announcement', 'Pendaftaran murid baru telah dibuka.');
+?>
+<!doctype html><html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SPMB Digital SMK Ma’arif NU 2 Karanglewas Tahun Pelajaran 2027/2028">
+<title><?=e(APP_NAME)?></title><link rel="stylesheet" href="assets/style.css">
+</head><body>
+<nav class="nav"><a class="brand" href="index.php"><span class="brand-mark">M</span><span>MA’ARIF NU 2<small>KARANGLEWAS</small></span></a>
+<button class="menu-toggle" aria-label="Buka menu" onclick="document.querySelector('.nav-links').classList.toggle('show')">☰</button>
+<div class="nav-links"><a href="#tentang">Tentang</a><a href="#jurusan">Jurusan</a><a href="#keunggulan">Keunggulan</a><a href="cek-status.php">Cek Status</a><a class="btn btn-small" href="daftar.php">Daftar Sekarang ↗</a></div></nav>
+<header class="hero"><div class="hero-grid"><div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> SPMB DIGITAL • TAHUN <?=e(APP_YEAR)?></div>
+<h1>Masa depanmu<br>dimulai <em>di sini.</em></h1><p class="lead">Bukan sekadar sekolah. Saatnya membangun skill, menemukan potensi, dan menyiapkan diri menghadapi dunia kerja serta teknologi masa depan.</p>
+<div class="hero-actions"><a class="btn" href="daftar.php"><?= $open ? 'Mulai Pendaftaran' : 'Pendaftaran Ditutup' ?> <span>↗</span></a><a class="btn btn-ghost" href="#jurusan">Kenali Jurusan ↓</a></div>
+<div class="hero-meta"><div><strong>2</strong><span>Program Keahlian</span></div><div><strong>1</strong><span>Langkah menuju masa depan</span></div><div><strong>100%</strong><span>Semangat berkembang</span></div></div>
+</div><div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-card art-main"><div class="art-top"><span>YOUR NEXT CHAPTER</span><span class="live-dot"></span></div><div class="art-emoji">✦</div><div class="art-title">CREATE<br>YOUR<br><b>FUTURE.</b></div><div class="art-bottom"><span>LEARN • BUILD • GROW</span><span>↗</span></div></div><div class="float-chip chip-a">⚡ Skill masa depan</div><div class="float-chip chip-b">✳ Be confident</div><div class="sticker">#Jadi<br>Hebat!</div></div></div>
+<div class="hero-scroll">SCROLL UNTUK JELAJAHI <span>↓</span></div></header>
+<div class="ticker"><div>LEARN NEW THINGS ✳ BUILD YOUR SKILLS ✳ BE THE NEXT GENERATION ✳ LEARN NEW THINGS ✳ BUILD YOUR SKILLS ✳</div></div>
+<main>
+<section class="section intro" id="tentang"><div class="section-kicker">01 / KENALAN DULU</div><div class="intro-grid"><h2>Sekolah yang<br>bergerak bersama<br><em>masa depan.</em></h2><div><p>SMK Ma’arif NU 2 Karanglewas berkomitmen mewujudkan lulusan yang <b>kompeten, mandiri, dan berkarakter.</b> Belajar bukan hanya memahami teori, tetapi juga berlatih, berkarya, dan bertumbuh.</p><a class="text-link" href="#keunggulan">Kenapa pilih kami? <span>↗</span></a></div></div></section>
+<section class="section majors" id="jurusan"><div class="section-head"><div><div class="section-kicker">02 / PILIH JALURMU</div><h2>Find your <em>superpower.</em></h2></div><p>Dua program keahlian. Banyak peluang untuk berkembang.</p></div>
+<div class="major-grid"><article class="major-card major-tkj"><div class="major-number">01 — DIGITAL WORLD</div><div class="major-icon">⌘</div><h3>Teknik Jaringan Komputer<br>& Telekomunikasi</h3><p>Eksplorasi jaringan komputer, server, internet, keamanan jaringan, dan teknologi telekomunikasi.</p><div class="tags"><span>Networking</span><span>Cyber Security</span><span>IT Support</span></div><a href="daftar.php?jurusan=tkj" class="card-link">Pilih jurusan ini ↗</a></article>
+<article class="major-card major-tsm"><div class="major-number">02 — AUTOMOTIVE WORLD</div><div class="major-icon">⚙</div><h3>Teknik Sepeda Motor</h3><p>Kenali teknologi otomotif, perawatan, diagnosis kerusakan, dan perbaikan sepeda motor.</p><div class="tags"><span>Automotive</span><span>Workshop</span><span>Entrepreneur</span></div><a href="daftar.php?jurusan=tsm" class="card-link">Pilih jurusan ini ↗</a></article></div></section>
+<section class="section features" id="keunggulan"><div class="section-kicker">03 / WHY US?</div><h2>Grow beyond<br><em>the classroom.</em></h2><div class="feature-grid"><div class="feature"><span>✦</span><h3>Belajar dengan praktik</h3><p>Asah keterampilan melalui kegiatan praktik sesuai kompetensi keahlian.</p></div><div class="feature"><span>⌁</span><h3>Skill digital</h3><p>Kenali teknologi dan kemampuan yang relevan dengan perkembangan zaman.</p></div><div class="feature"><span>↗</span><h3>Siap berkarya</h3><p>Kembangkan kreativitas, kemandirian, dan jiwa kewirausahaan.</p></div><div class="feature"><span>♡</span><h3>Karakter positif</h3><p>Tumbuhkan tanggung jawab, disiplin, kolaborasi, dan akhlak baik.</p></div></div></section>
+<section class="cta"><div class="cta-noise"></div><div class="section-kicker">YOUR FUTURE IS CALLING</div><h2>Jangan cuma jadi penonton.<br><em>Jadilah bagian dari perubahan.</em></h2><p>Ambil langkah pertamamu bersama SMK Ma’arif NU 2 Karanglewas.</p><a class="btn btn-light" href="daftar.php">Daftar Sekarang ↗</a></section>
+<section class="section announcement"><div class="announcement-icon">✳</div><div><div class="section-kicker">INFO SPMB</div><h3>Update terbaru</h3><p><?=e($announcement)?></p></div><a class="text-link" href="cek-status.php">Cek pendaftaran ↗</a></section>
+</main><footer><div class="footer-main"><div class="brand"><span class="brand-mark">M</span><span>MA’ARIF NU 2<small>KARANGLEWAS</small></span></div><p>Kompeten • Mandiri • Berkarakter</p><p><?=e(setting($pdo,'school_address','Jl. Syekh Maqdum Wali, Pasir Kulon, Karanglewas, Banyumas'))?></p></div><div class="footer-bottom"><span>© <?=date('Y')?> SMK Ma’arif NU 2 Karanglewas</span><span>SPMB DIGITAL <?=e(APP_YEAR)?></span><a href="admin-login.php">Admin</a></div></footer>
+<a class="wa-float" target="_blank" rel="noopener" href="https://wa.me/<?=e($wa)?>">☏ <span>Chat Admin</span></a><script src="assets/app.js"></script></body></html>

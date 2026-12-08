@@ -1,0 +1,3 @@
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const el=document.querySelector(a.getAttribute('href'));if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});document.querySelector('.nav-links')?.classList.remove('show')}}));
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.section,.major-card,.feature,.cta,.announcement').forEach(el=>{el.classList.add('reveal');observer.observe(el)});
